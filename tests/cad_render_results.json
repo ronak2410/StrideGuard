@@ -1,0 +1,44 @@
+[
+  {
+    "part": "housing",
+    "pass": true,
+    "returncode": 0,
+    "log": "Geometries in cache: 49\nGeometry cache size in bytes: 347448\nCGAL Polyhedrons in cache: 16\nCGAL cache size in bytes: 5442500\nTotal rendering time: 0:00:00.132\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      13\n   Vertices:     2073\n   Facets:       4194\n"
+  },
+  {
+    "part": "lid",
+    "pass": true,
+    "returncode": 0,
+    "log": "Geometries in cache: 27\nGeometry cache size in bytes: 207912\nCGAL Polyhedrons in cache: 11\nCGAL cache size in bytes: 4578000\nTotal rendering time: 0:00:00.125\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      19\n   Vertices:     1832\n   Facets:       3736\n"
+  },
+  {
+    "part": "carrier_left",
+    "pass": true,
+    "returncode": 0,
+    "log": "Geometries in cache: 23\nGeometry cache size in bytes: 86216\nCGAL Polyhedrons in cache: 18\nCGAL cache size in bytes: 987000\nTotal rendering time: 0:00:00.025\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:      328\n   Facets:        660\n"
+  },
+  {
+    "part": "carrier_center",
+    "pass": true,
+    "returncode": 0,
+    "log": "Geometries in cache: 23\nGeometry cache size in bytes: 86216\nCGAL Polyhedrons in cache: 19\nCGAL cache size in bytes: 1058500\nTotal rendering time: 0:00:00.025\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:      325\n   Facets:        658\n"
+  },
+  {
+    "part": "carrier_right",
+    "pass": true,
+    "returncode": 0,
+    "log": "Geometries in cache: 23\nGeometry cache size in bytes: 86216\nCGAL Polyhedrons in cache: 20\nCGAL cache size in bytes: 1154750\nTotal rendering time: 0:00:00.025\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:      329\n   Facets:        662\n"
+  },
+  {
+    "part": "grip_front",
+    "pass": true,
+    "returncode": 0,
+    "log": "Geometries in cache: 50\nGeometry cache size in bytes: 390224\nCGAL Polyhedrons in cache: 20\nCGAL cache size in bytes: 5031250\nTotal rendering time: 0:00:00.102\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      6\n   Vertices:     1131\n   Facets:       2282\n"
+  },
+  {
+    "part": "grip_back",
+    "pass": true,
+    "returncode": 0,
+    "log": "Geometries in cache: 50\nGeometry cache size in bytes: 390224\nCGAL Polyhedrons in cache: 21\nCGAL cache size in bytes: 4558000\nTotal rendering time: 0:00:00.101\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      4\n   Vertices:      915\n   Facets:       1842\n"
+  }
+]

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StrideGuard | Interactive design</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b24;color:#e9f1f2;font:15px/1.5 system-ui,Segoe UI,sans-serif}header{padding:23px 4%;border-bottom:1px solid #30434d;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-1px}small,.muted{color:#a5b9c1}.eyebrow{color:#65d8ca;font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase}.tag{border:1px solid #38535c;border-radius:20px;padding:6px 13px;color:#b4d3d5;font-size:12px}main{max-width:1500px;margin:auto;padding:22px 4% 32px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,.85fr);gap:18px}.panel{border:1px solid #30434d;background:#182731;border-radius:16px;overflow:hidden}.bar{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.bar h2,.side h2{font-size:18px;letter-spacing:-.4px}.seg{display:flex;gap:4px;background:#101b24;padding:4px;border-radius:10px}button,a.btn{font:inherit;color:#dbe8e9;background:#243741;border:1px solid #3a505b;border-radius:9px;padding:8px 12px;cursor:pointer;text-decoration:none}button:hover,a.btn:hover{border-color:#65d8ca}button.active{background:#22645f;color:#e6fffa;border-color:#52b9aa}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #65d8ca;outline-offset:3px}#stage{position:relative;height:clamp(420px,68vh,760px);background:radial-gradient(ellipse at 50% 42%,#2c4652,#17262f 65%,#14222a);overflow:hidden}#model{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#model:active{cursor:grabbing}.stagehint{position:absolute;bottom:12px;left:15px;color:#a9bec5;font-size:12px;pointer-events:none}.stageflag{position:absolute;top:12px;left:15px;color:#b3d1d3;font-size:11px;letter-spacing:1px;pointer-events:none}.foot{padding:12px 18px;color:#a5b9c1;font-size:13px}.side{padding:17px 18px}.side section+section{border-top:1px solid #30434d;margin-top:17px;padding-top:16px}.side h3{font-size:14px;margin-bottom:9px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.controls{display:flex;gap:7px;flex-wrap:wrap}.sensor{margin:10px 0}.sensor label{font-size:13px;color:#c4d5d9}.value{font-variant-numeric:tabular-nums;color:#6ce0d0;font-weight:650}input[type=range]{width:100%;accent-color:#56c7b6}.status{border:1px solid #37535b;border-radius:12px;padding:12px;background:#14232c}.status strong{font-size:21px;color:#67d8c8}.pulses{display:flex;align-items:center;gap:4px;height:30px;margin:7px 0}.pulse{height:9px;flex:1;background:#29434a;border-radius:3px}.pulse.on{background:#67d8c8;box-shadow:0 0 8px #53c9b566}.sos{width:100%;background:#552e32;border-color:#a35c5c;touch-action:none;user-select:none}.sos.held{background:#a53e3c}.danger{color:#ffaaa2}.legend{grid-column:1/-1;padding:18px}.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.item{background:#14232c;border:1px solid #30434d;border-radius:10px;padding:11px;display:flex;gap:9px;align-items:flex-start;text-align:left;color:inherit}.num{flex:none;background:#255b58;color:#a8f2e5;border:1px solid #53b8aa;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:12px;font-weight:bold}.item b{display:block;font-size:14px}.item small{display:block;line-height:1.4}.item.selected{border-color:#66d9c9}.note{margin-top:13px;color:#a5b9c1;font-size:13px}a{color:#77ddcf}@media(max-width:800px){main{grid-template-columns:1fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{height:500px}}@media(max-width:450px){.items{grid-template-columns:1fr}#stage{height:420px}}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">Tech Expo 2027 · Concept study</div><h1>StrideGuard</h1><small>Modular smart assistive stick</small></div><span class="tag">Interactive 3D concept</span></header>
+<main>
+<div class="panel">
+<div class="bar"><h2>Stick assembly</h2><div class="seg"><button id="detail" class="active">Grip &amp; sensors</button><button id="full">Full stick</button></div></div>
+<div id="stage"><canvas id="model" aria-label="Rotatable three-dimensional concept of the StrideGuard stick"></canvas><span class="stageflag">CONCEPT VIEW · MM</span><span class="stagehint">Drag to rotate · scroll to zoom</span></div>
+<div class="bar"><div class="controls"><button id="cut" class="active">Cutaway on</button><button id="resetView">Reset view</button></div><small>Illustrative dimensions</small></div>
+<p class="foot">The cutaway exposes the proposed motor and electronics. Numbered parts match the assembly guide below.</p>
+</div>
+<aside class="panel side">
+<section><div class="eyebrow">Demo controls</div><h2>Simulate an obstacle</h2><p class="muted">Adjust each sensor’s assumed distance.</p></section>
+<section><h3>Walking setting</h3><div class="seg"><button id="cane" class="active">Cane</button><button id="support">Support</button></div><p class="note">Support setting disables sensing and vibration.</p></section>
+<section><h3>Sensor distances</h3><div class="controls"><button data-preset="200">Far</button><button data-preset="120">120 cm</button><button data-preset="60">60 cm</button><button data-preset="25">25 cm</button></div>
+<div class="sensor"><div class="row"><label for="left">Left</label><span class="value" id="lv"></span></div><input id="left" type="range" min="2" max="300" value="300"></div>
+<div class="sensor"><div class="row"><label for="center">Center</label><span class="value" id="cv"></span></div><input id="center" type="range" min="2" max="300" value="120"></div>
+<div class="sensor"><div class="row"><label for="right">Right</label><span class="value" id="rv"></span></div><input id="right" type="range" min="2" max="300" value="300"></div></section>
+<section><h3>Handle feedback</h3><div class="status"><div class="row"><strong id="level">Pattern 1</strong><span id="motorState" class="value">OFF</span></div><div class="pulses" id="pulses"></div><small id="reading"></small></div><p class="note">The handle glows during each simulated pulse. This page cannot produce physical vibration.</p></section>
+<section><h3>Guarded SOS</h3><button id="sos" class="sos">Hold 2 seconds for SOS</button><button id="silence" style="width:100%;margin-top:7px;display:none">Silence SOS</button><p class="note" id="sosText">Local alarm only. No message is sent.</p></section>
+</aside>
+<section class="panel legend"><div class="eyebrow">Assembly guide</div><h2>Where the components go</h2>
+<div class="items">
+<button class="item" data-part="1"><span class="num">1</span><span><b>Grip &amp; coin motor</b><small>Motor inside the grip gives short proximity pulses.</small></span></button>
+<button class="item" data-part="2"><span class="num">2</span><span><b>Recessed SOS</b><small>Guarded button, held for two seconds.</small></span></button>
+<button class="item" data-part="3"><span class="num">3</span><span><b>Mode selector</b><small>Chooses Cane or Support setting.</small></span></button>
+<button class="item" data-part="4"><span class="num">4</span><span><b>Ultrasonic sensors</b><small>Three staggered forward-facing modules, angled left, center and right.</small></span></button>
+<button class="item" data-part="5"><span class="num">5</span><span><b>Electronics enclosure</b><small>ESP32, motor driver, battery and wiring. Fit must be checked.</small></span></button>
+<button class="item" data-part="6"><span class="num">6</span><span><b>Shaft &amp; tip</b><small>Lightweight shaft with a replaceable cane tip.</small></span></button>
+</div>
+<p class="note">This is a concept model and a separate distance-control demonstration. It mirrors the Wokwi pulse rules without running the ESP32 firmware. Sensor coverage, grip comfort, dimensions and structural strength require physical testing. Support mode does not establish that the stick can bear body weight. <a href="https://wokwi.com/projects/484840057813422081">Open the Wokwi circuit</a></p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id), canvas=$('model'), ctx=canvas.getContext('2d');
+let yaw=-0.55,pitch=0.13,zoom=1,detail=true,cut=true,cane=true,sos=false,selected=0,faces=[],W=0,H=0,scale=1,anchorZ=980,active=false,band=1,holdTimer=null,holdStart=0;
+const rad=Math.PI/180, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function color(hex,k=1,alpha=1){let n=parseInt(hex.slice(1),16);return 'rgba('+[n>>16,(n>>8)&255,n&255].map(v=>Math.round(clamp(v*k,0,255))).join(',')+','+alpha+')'}
+function transform(p){let x=p[0]*Math.cos(yaw)+p[1]*Math.sin(yaw),d=p[1]*Math.cos(yaw)-p[0]*Math.sin(yaw);return [W/2+x*scale,H/2+(-(p[2]-anchorZ)*Math.cos(pitch)+d*Math.sin(pitch))*scale,d*Math.cos(pitch)+(p[2]-anchorZ)*Math.sin(pitch)]}
+function poly(points,c,alpha=1){
+ let a=points[0],b=points[1],d=points[2],u=b.map((v,i)=>v-a[i]),v=d.map((q,i)=>q-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],len=Math.hypot(...n)||1;
+ let light=.72+.28*Math.abs((n[0]*.35+n[1]*.65+n[2]*.65)/len),p=points.map(transform);
+ faces.push({p,c:color(c,light,alpha),depth:p.reduce((s,q)=>s+q[2],0)/p.length});
+}
+function box(x,y,z,w,d,h,c,alpha=1,fn=p=>p){
+ let p=[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]].map(fn);
+ for(let f of [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])poly(f.map(i=>p[i]),c,alpha);
+}
+function cyl(center,r,h,c,axis='z',skip=false,alpha=1){
+ let point=(t,s)=>axis==='z'?[center[0]+r*Math.cos(t),center[1]+r*Math.sin(t),center[2]+s]:axis==='y'?[center[0]+r*Math.cos(t),center[1]+s,center[2]+r*Math.sin(t)]:[center[0]+s,center[1]+r*Math.cos(t),center[2]+r*Math.sin(t)];
+ let top=[],bottom=[];
+ for(let i=0;i<32;i++){let t=i*2*Math.PI/32,tt=(i+1)*2*Math.PI/32;bottom.push(point(t,0));top.push(point(t,h));if(!(skip&&Math.cos((t+tt)/2)>.55))poly([point(t,0),point(tt,0),point(tt,h),point(t,h)],c,alpha)}
+ poly(bottom,c,alpha);poly(top,c,alpha);
+}
+function sensor(z,angle,enabled){
+ let t=angle*rad, fn=p=>[p[0]*Math.cos(t)-p[1]*Math.sin(t),23+p[0]*Math.sin(t)+p[1]*Math.cos(t),z+p[2]];
+ box(-22.5,-2,-10,45,2,20,enabled?'#218395':'#526971',1,fn);
+ for(let x of [-13,13]){
+  let c=fn([x,0,0]);
+  // Transducer cylinders follow the sensor face.
+  for(let i=0;i<24;i++){let a=i*Math.PI/12,b=(i+1)*Math.PI/12;let p=(q,s,r)=>fn([x+r*Math.cos(q),s,r*Math.sin(q)]);poly([p(a,0,8),p(b,0,8),p(b,9,8),p(a,9,8)],'#c3ced4');}
+  let ring=[],inner=[];for(let i=0;i<24;i++){let a=i*Math.PI/12;ring.push(fn([x+8*Math.cos(a),9,8*Math.sin(a)]));inner.push(fn([x+5.8*Math.cos(a),9.2,5.8*Math.sin(a)]));}
+  poly(ring,'#c4d0d4');poly(inner,'#34444d');
+ }
+}
+function assembly(){
+ faces=[];
+ cyl([0,0,13],6,842,'#e6eae8');cyl([0,0,65],6.2,110,'#d96840');cyl([0,0,0],8,15,'#344750');cyl([0,0,837],8,18,'#415660');
+ // Rounded enclosure represented by a chamfered extrusion.
+ let outline=[[-22,-21.5],[22,-21.5],[27.5,-16],[27.5,16],[22,21.5],[-22,21.5],[-27.5,16],[-27.5,-16]];
+ let bottom=outline.map(p=>[p[0],p[1],855]),top=outline.map(p=>[p[0],p[1],965]);
+ for(let i=0;i<8;i++){let j=(i+1)%8;poly([bottom[i],bottom[j],top[j],top[i]],'#21858b',cut?.18:1)}
+ poly(top,'#21858b',cut?.25:1);poly(bottom,'#21858b',cut?.25:1);
+ if(cut){box(-12,-17,869,24,5,65,'#38865e');box(-12,-10,865,24,9,55,'#cf9c53');}
+ sensor(878,25,cane);sensor(910,0,cane);sensor(942,-25,cane);
+ box(22,-5,907,6,10,7,'#263d48');
+ cyl([0,0,965],15,135,'#304955','z',cut,1);
+ for(let z=977;z<1080;z+=8)cyl([0,0,z],15.35,1.2,'#395763','z',cut,1);
+ cyl([0,0,1095],15.8,5,'#233741');
+ cyl([14,0,1070],4,2,'#a94643','x');
+ if(cut){cyl([10,0,1027],6,3,active?'#6de4cb':'#c2cdd2','x');}
+}
+function pins(){
+ let list=[[1,[13,0,1030]],[2,[16,0,1070]],[3,[28,0,910]],[4,[0,32,942]],[5,[-20,-15,880]],[6,[0,0,420]]];
+ for(let [n,p] of list){let q=transform(p);if(q[0]<18||q[0]>W-18||q[1]<32||q[1]>H-32)continue;
+  // Offset labels to keep closely spaced controls readable.
+  let side=n%2?1:-1, bx=clamp(q[0]+side*(48+(n===4?20:0)),18,W-18),by=clamp(q[1],35,H-35);
+  ctx.strokeStyle=selected===n?'#a4fff0':'#78a7aa';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(bx,by);ctx.stroke();
+  ctx.fillStyle=selected===n?'#398e82':'#20433f';ctx.beginPath();ctx.arc(bx,by,11,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#74d8c8';ctx.stroke();ctx.fillStyle='#d7fff6';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,bx,by+0.5);
+ }
+}
+function draw(){
+ let rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=rect.width;H=rect.height;
+ if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ anchorZ=detail?978:550;scale=Math.min((H-65)/(detail?285:1160),(W-100)/(detail?145:220))*zoom;
+ ctx.strokeStyle='#38505b66';ctx.lineWidth=1;for(let x=0;x<W;x+=28){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ assembly();faces.sort((a,b)=>a.depth-b.depth);
+ for(let f of faces){ctx.beginPath();f.p.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=f.c;ctx.fill();ctx.strokeStyle=f.c;ctx.lineWidth=.55;ctx.stroke();}
+ if(active&&cut&&detail){let p=transform([13,0,1027]);ctx.strokeStyle='#68e1ce';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],Math.max(9,scale*8),0,Math.PI*2);ctx.stroke();}
+ pins();
+}
+function pattern(b,t){if(!b)return false;let period=b===1?1600:b===2?1200:900,phase=t%period;for(let i=0;i<b;i++)if(phase>=i*170&&phase<i*170+80)return true;return false;}
+let epoch=performance.now(),lastDraw=0;
+function tick(now){let t=now-epoch,was=active;active=cane&&!sos&&pattern(band,t);if(active!==was||now-lastDraw>100){draw();lastDraw=now;}
+ $('motorState').textContent=active?'ON':'OFF';$('motorState').style.color=active?'#69e0ce':'#a5b9c1';
+ Array.from($('pulses').children).forEach((e,i)=>e.classList.toggle('on',i<band&&t%(band===1?1600:band===2?1200:900)>=i*170&&t%(band===1?1600:band===2?1200:900)<i*170+80&&!sos));
+ requestAnimationFrame(tick);
+}
+function update(){let vals=['left','center','right'].map(id=>+$ (id).value);['lv','cv','rv'].forEach((id,i)=>$(id).textContent=vals[i]+' cm');let n=Math.min(...vals);band=!cane||n>150?0:n>80?1:n>40?2:3;epoch=performance.now();$('level').textContent=!cane?'Support mode':sos?'SOS active':band?'Pattern '+band:'No pulse';$('reading').textContent=!cane?'Sensors off':sos?'Haptic output paused':('Nearest '+n+' cm · '+(band===1?'1 pulse / 1.6 s':band===2?'2 pulses / 1.2 s':band===3?'3 pulses / 0.9 s':'outside warning range'));$('pulses').innerHTML='<span class="pulse"></span>'.repeat(3);draw();}
+['left','center','right'].forEach(id=>$(id).addEventListener('input',update));
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{$('left').value=300;$('right').value=300;$('center').value=b.dataset.preset;update()});
+function mode(v){cane=v;$('cane').classList.toggle('active',v);$('support').classList.toggle('active',!v);update();}
+$('cane').onclick=()=>mode(true);$('support').onclick=()=>mode(false);
+function view(v){detail=v;zoom=1;$('detail').classList.toggle('active',v);$('full').classList.toggle('active',!v);draw();}
+$('detail').onclick=()=>view(true);$('full').onclick=()=>view(false);
+$('cut').onclick=()=>{cut=!cut;$('cut').textContent=cut?'Cutaway on':'Cutaway off';$('cut').classList.toggle('active',cut);draw()};
+$('resetView').onclick=()=>{yaw=-.55;pitch=.13;zoom=1;draw()};
+let drag=null;canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch=clamp(pitch+(e.clientY-drag[1])*.006,-.7,.7);drag=[e.clientX,e.clientY];draw()};
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.65,2.2);draw()},{passive:false});
+document.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{selected=+b.dataset.part;document.querySelectorAll('[data-part]').forEach(x=>x.classList.toggle('selected',x===b));view(selected!==6);});
+function startHold(){if(sos||holdTimer)return;holdStart=performance.now();$('sos').classList.add('held');$('sos').textContent='Keep holding…';holdTimer=setTimeout(()=>{sos=true;holdTimer=null;$('sos').classList.remove('held');$('sos').textContent='SOS active';$('silence').style.display='block';$('sosText').textContent='Local SOS alarm active (visual demo).';$('sosText').classList.add('danger');update();},2000);}
+function stopHold(){if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}if(!sos){$('sos').textContent='Hold 2 seconds for SOS';$('sos').classList.remove('held');}}
+$('sos').onpointerdown=e=>{$('sos').setPointerCapture(e.pointerId);startHold()};$('sos').onpointerup=$('sos').onpointercancel=stopHold;
+$('sos').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();startHold()}};$('sos').onkeyup=stopHold;$('sos').onblur=stopHold;
+$('silence').onclick=()=>{sos=false;$('silence').style.display='none';$('sos').textContent='Hold 2 seconds for SOS';$('sosText').textContent='Local alarm only. No message is sent.';$('sosText').classList.remove('danger');update()};
+new ResizeObserver(draw).observe(canvas);update();requestAnimationFrame(tick);
+</script>
+</body>
+</html>

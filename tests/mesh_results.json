@@ -1,0 +1,142 @@
+[
+  {
+    "file": "StrideGuard_v1_carrier_center.stl",
+    "triangles": 658,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 12983.83,
+    "bounds_mm": [
+      [
+        -25.0,
+        25.0
+      ],
+      [
+        -16.0,
+        16.0
+      ],
+      [
+        15.9,
+        26.0
+      ]
+    ]
+  },
+  {
+    "file": "StrideGuard_v1_carrier_left.stl",
+    "triangles": 660,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 14910.37,
+    "bounds_mm": [
+      [
+        -25.0,
+        25.202416
+      ],
+      [
+        -16.0,
+        16.0
+      ],
+      [
+        14.751033,
+        34.329098
+      ]
+    ]
+  },
+  {
+    "file": "StrideGuard_v1_carrier_right.stl",
+    "triangles": 662,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 14910.37,
+    "bounds_mm": [
+      [
+        -25.202416,
+        25.0
+      ],
+      [
+        -16.0,
+        16.0
+      ],
+      [
+        14.751033,
+        34.329098
+      ]
+    ]
+  },
+  {
+    "file": "StrideGuard_v1_grip_back.stl",
+    "triangles": 1842,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 55566.95,
+    "bounds_mm": [
+      [
+        -16.0,
+        16.5
+      ],
+      [
+        -130.0,
+        18.0
+      ],
+      [
+        3.0,
+        22.0
+      ]
+    ]
+  },
+  {
+    "file": "StrideGuard_v1_grip_front.stl",
+    "triangles": 2282,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 54987.25,
+    "bounds_mm": [
+      [
+        -16.0,
+        16.5
+      ],
+      [
+        -18.0,
+        130.0
+      ],
+      [
+        3.0,
+        22.0
+      ]
+    ]
+  },
+  {
+    "file": "StrideGuard_v1_housing.stl",
+    "triangles": 4194,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 100786.57,
+    "bounds_mm": [
+      [
+        -36.0,
+        36.0
+      ],
+      [
+        -150.0,
+        0.0
+      ],
+      [
+        0.0,
+        54.0
+      ]
+    ]
+  },
+  {
+    "file": "StrideGuard_v1_lid.stl",
+    "triangles": 3736,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 32164.02,
+    "bounds_mm": [
+      [
+        -36.0,
+        36.0
+      ],
+      [
+        -150.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.0
+      ]
+    ]
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "check": "control",
+    "pass": true,
+    "empty": false,
+    "solid": true,
+    "returncode": 0,
+    "log": "Geometries in cache: 3\nGeometry cache size in bytes: 1712\nCGAL Polyhedrons in cache: 3\nCGAL cache size in bytes: 6000\nTotal rendering time: 0:00:00.005\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:        8\n   Facets:         12\n"
+  },
+  {
+    "check": "housing_core",
+    "pass": true,
+    "empty": true,
+    "solid": false,
+    "returncode": 1,
+    "log": "Current top level object is empty.\n"
+  },
+  {
+    "check": "shaft_core",
+    "pass": true,
+    "empty": true,
+    "solid": false,
+    "returncode": 1,
+    "log": "Current top level object is empty.\n"
+  },
+  {
+    "check": "grip_core",
+    "pass": true,
+    "empty": true,
+    "solid": false,
+    "returncode": 1,
+    "log": "Current top level object is empty.\n"
+  },
+  {
+    "check": "housing_shaft",
+    "pass": true,
+    "empty": true,
+    "solid": false,
+    "returncode": 1,
+    "log": "Current top level object is empty.\n"
+  },
+  {
+    "check": "housing_grip",
+    "pass": true,
+    "empty": true,
+    "solid": false,
+    "returncode": 1,
+    "log": "Current top level object is empty.\n"
+  },
+  {
+    "check": "core_pairs",
+    "pass": true,
+    "empty": true,
+    "solid": false,
+    "returncode": 1,
+    "log": "Current top level object is empty.\n"
+  },
+  {
+    "check": "grip_motor_sos",
+    "pass": true,
+    "empty": true,
+    "solid": false,
+    "returncode": 1,
+    "log": "Current top level object is empty.\n"
+  },
+  {
+    "check": "carrier_sensors",
+    "pass": true,
+    "empty": true,
+    "solid": false,
+    "returncode": 1,
+    "log": "Current top level object is empty.\n"
+  }
+]

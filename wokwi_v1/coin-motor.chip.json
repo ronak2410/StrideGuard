@@ -1,0 +1,13 @@
+{
+  "name": "Coin Vibration Motor",
+  "author": "Team StrideGuard",
+  "pins": [
+    "VCC",
+    "GND",
+    "IN"
+  ],
+  "display": {
+    "width": 96,
+    "height": 72
+  }
+}

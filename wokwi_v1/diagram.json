@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "author": "Team StrideGuard",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 140,
+      "left": 215,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "mode",
+      "top": -55,
+      "left": 90,
+      "attrs": {
+        "value": "",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sos",
+      "top": 70,
+      "left": 75,
+      "attrs": {
+        "color": "red",
+        "label": "Hold SOS 2s",
+        "bounce": "1"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "status",
+      "top": 315,
+      "left": 70,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rs",
+      "top": 380,
+      "left": 80,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzz",
+      "top": 365,
+      "left": 340,
+      "attrs": {
+        "volume": "0.2"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "left",
+      "top": -90,
+      "left": 440,
+      "attrs": {
+        "distance": "300"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "center",
+      "top": 40,
+      "left": 440,
+      "attrs": {
+        "distance": "120"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "right",
+      "top": 170,
+      "left": 440,
+      "attrs": {
+        "distance": "300"
+      }
+    },
+    {
+      "type": "chip-coin-motor",
+      "id": "motor",
+      "top": 200,
+      "left": 40,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "left:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "left:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "left:TRIG",
+      "esp:16",
+      "green",
+      []
+    ],
+    [
+      "left:ECHO",
+      "esp:34",
+      "orange",
+      []
+    ],
+    [
+      "center:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "center:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "center:TRIG",
+      "esp:17",
+      "green",
+      []
+    ],
+    [
+      "center:ECHO",
+      "esp:35",
+      "orange",
+      []
+    ],
+    [
+      "right:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "right:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "right:TRIG",
+      "esp:18",
+      "green",
+      []
+    ],
+    [
+      "right:ECHO",
+      "esp:32",
+      "orange",
+      []
+    ],
+    [
+      "mode:1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "mode:2",
+      "esp:26",
+      "green",
+      []
+    ],
+    [
+      "mode:3",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "sos:1.l",
+      "esp:27",
+      "green",
+      []
+    ],
+    [
+      "sos:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:4",
+      "rs:1",
+      "red",
+      []
+    ],
+    [
+      "rs:2",
+      "status:A",
+      "red",
+      []
+    ],
+    [
+      "status:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "buzz:1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "buzz:2",
+      "esp:25",
+      "purple",
+      []
+    ],
+    [
+      "esp:23",
+      "motor:IN",
+      "green",
+      []
+    ],
+    [
+      "motor:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "motor:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
